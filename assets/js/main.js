@@ -30,20 +30,52 @@
     });
   }
 
-  // Reveal on scroll
-  var revealEls = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window) {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Wrap large photos so they can unveil on scroll
+  document.querySelectorAll("main img").forEach(function (img) {
+    if (img.closest(".hero, .product__img, .gallery, .lightbox, .booking-frame")) return;
+    var wrap = document.createElement("span");
+    wrap.className = "unveil";
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+  });
+
+  // Rows that reveal one by one
+  document.querySelectorAll(".treat-list li, .price-table tbody tr, .small-quotes figure, .details > div").forEach(function (el) {
+    el.setAttribute("data-reveal", "");
+  });
+
+  // Reveal on scroll, staggering elements that enter together
+  var revealEls = document.querySelectorAll("[data-reveal], .unveil");
+  if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          entry.target.style.setProperty("--d", Math.min(n++ * 0.09, 0.6) + "s");
           entry.target.classList.add("is-in");
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  // Gentle parallax on the hero photo
+  var heroImg = document.querySelector(".hero__img > img");
+  if (heroImg && !reduce) {
+    var ticking = false;
+    var parallax = function () {
+      var y = Math.min(window.scrollY, window.innerHeight);
+      heroImg.style.transform = "translate3d(0," + (y * 0.08).toFixed(1) + "px,0)";
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
   }
 
   // Testimonial slider

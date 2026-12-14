@@ -7,7 +7,7 @@ paths as the old WordPress site (`/services/`, `/products/`, `/about/`, `/galler
 ## Structure
 - `index.html`, `*/index.html` — pages
 - `_partials/` — shared `<head>` tags, header and footer
-- `assets/css/styles.css` — theme. Colors come from the logo (red #c8190b, peach #f8b868, grey #687068) and are CSS variables at the top. Fonts: Gilda Display + Albert Sans.
+- `assets/css/styles.css` — theme. Colors come from the logo (red #c8190b, peach #f8b868, grey #687068) and are CSS variables at the top. Fonts: Bodoni Moda + Albert Sans.
 - `assets/js/main.js` — sticky header, mobile menu, scroll reveals, gallery lightbox
 - `tools/build.mjs` — copies the partials into every page
 
