@@ -1,7 +1,7 @@
 /* ==========================================================================
    Amena Skincare & Facial
    Palette taken from the Amena logo: red, peach, grey.
-   Square edges, hairline rules, Bodoni headings, slow eased motion.
+   Square edges, hairline rules, Newsreader headings, slow eased motion.
    ========================================================================== */
 
 :root {
@@ -21,7 +21,7 @@
   --line-strong: #cbbcab;
   --charcoal: #1f1a18;
 
-  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Albert Sans", "Segoe UI", Helvetica, Arial, sans-serif;
 
   --container: 1240px;
