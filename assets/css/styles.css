@@ -145,6 +145,7 @@ p:last-child { margin-bottom: 0; }
 /* ---------- Header ---------- */
 .topbar { background: var(--charcoal); color: #efe6dd; font-size: .92rem; text-align: center; padding: .6rem var(--gutter); letter-spacing: .02em; }
 .topbar a { color: var(--peach); font-weight: 600; text-underline-offset: .2em; }
+@media (max-width: 520px) { .topbar { font-size: .88rem; } .topbar a { display: none; } }
 
 .site-header {
   position: sticky; top: 0; z-index: 100;
